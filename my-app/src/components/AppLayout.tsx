@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { CalendarMonthOutlined, CampaignOutlined, DashboardOutlined, NotificationsNone, Search } from '@mui/icons-material'
+import { CalendarMonthOutlined, CampaignOutlined, DashboardOutlined, DescriptionOutlined, NotificationsNone, Search } from '@mui/icons-material'
 import { AppBar, Avatar, Box, Button, Divider, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Toolbar, Typography } from '@mui/material'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { logout, type AuthUser } from '../services/authApi'
 import { clearSession, getValidToken, USER_KEY } from '../auth/session'
 
-const links = [[DashboardOutlined, 'Overview', '/dashboard'], [CampaignOutlined, 'Social Live Feed', '/live-feed'], [CalendarMonthOutlined, 'Content Schedule', '/content']] as const
+const links = [[DashboardOutlined, 'Overview', '/dashboard'], [CampaignOutlined, 'Social Live Feed', '/live-feed'], [CalendarMonthOutlined, 'Content Schedule', '/content'], [DescriptionOutlined, 'Exam Papers', '/exam-papers']] as const
 
 export default function AppLayout() {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)

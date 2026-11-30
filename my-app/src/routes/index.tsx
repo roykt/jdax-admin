@@ -8,6 +8,7 @@ import LiveFeedPage from '../pages/LiveFeedPage'
 import ContentPage from '../pages/ContentPage'
 import DashboardPage from '../pages/DashboardPage'
 import ScheduleCalendarPage from '../pages/ScheduleCalendarPage'
+import ExamPapersPage from '../pages/ExamPapersPage'
 import { clearSession, getValidToken, SESSION_EVENT, tokenExpiration, TOKEN_KEY, USER_ID_KEY, USER_KEY } from '../auth/session'
 import { getCurrentUser } from '../services/authApi'
 
@@ -74,6 +75,7 @@ function SessionRoutes() {
       <Route path="/live-feed" element={<LiveFeedPage />} />
       <Route path="/content" element={<ContentPage />} />
       <Route path="/calendar" element={<ScheduleCalendarPage />} />
+      <Route path="/exam-papers" element={<ExamPapersPage />} />
     </Route>
     <Route path="/" element={<Navigate to={authenticated ? '/dashboard' : '/sign-in'} replace />} />
     <Route path="*" element={<Navigate to={authenticated ? '/dashboard' : '/sign-in'} replace />} />
