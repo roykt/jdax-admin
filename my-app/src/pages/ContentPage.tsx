@@ -388,7 +388,7 @@ export default function ContentPage() {
           <TextField
             fullWidth
             required
-            label="Schedule date and times"
+            label="Schedule date and time"
             type="datetime-local"
             value={form.scheduledAt}
             onChange={(e) =>
