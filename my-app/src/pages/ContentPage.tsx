@@ -237,14 +237,37 @@ export default function ContentPage() {
   );
   return (
     <Box className="contentPage">
-      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2, justifyContent: "space-between", mb: 3 }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 2,
+          justifyContent: "space-between",
+          mb: 3,
+        }}
+      >
         <Typography variant="h4">Content Schedule</Typography>
-        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}><Button variant="outlined" onClick={() => setBulkOpen(true)}>Import CSV / Excel</Button><Button variant="contained" startIcon={<Add />} onClick={openCreate}>
-          Create Content
-        </Button></Box>
+        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+          <Button variant="outlined" onClick={() => setBulkOpen(true)}>
+            Import CSV / Excel
+          </Button>
+          <Button variant="contained" startIcon={<Add />} onClick={openCreate}>
+            Create Content
+          </Button>
+        </Box>
       </Box>
-      {success && <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSuccess("")}>{success}</Alert>}
-      <BulkScheduleDialog open={bulkOpen} onClose={() => setBulkOpen(false)} onSuccess={(count) => setSuccess(`${count} schedules imported successfully.`)} />
+      {success && (
+        <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSuccess("")}>
+          {success}
+        </Alert>
+      )}
+      <BulkScheduleDialog
+        open={bulkOpen}
+        onClose={() => setBulkOpen(false)}
+        onSuccess={(count) =>
+          setSuccess(`${count} schedules imported successfully.`)
+        }
+      />
       {error && !open && (
         <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>
           {error}
@@ -365,7 +388,7 @@ export default function ContentPage() {
           <TextField
             fullWidth
             required
-            label="Schedule date and time"
+            label="Schedule date and times"
             type="datetime-local"
             value={form.scheduledAt}
             onChange={(e) =>
