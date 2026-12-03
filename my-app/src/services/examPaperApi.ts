@@ -8,8 +8,8 @@ export type ExamType = (typeof EXAM_TYPES)[number];
 export type ExamStage = (typeof EXAM_STAGES)[number];
 export type PrelimsPaper = (typeof PRELIMS_PAPERS)[number];
 export type TnpscPaperGroup = "group-1" | "group-2" | "group-4";
-export type ExamPaper = { _id: string; examType: ExamType; group: TnpscPaperGroup | null; stage: ExamStage; paper: PrelimsPaper | null; title: string; year: number; pdfId: string; createdAt?: string };
-export type ExamPaperForm = Pick<ExamPaper, "examType" | "group" | "stage" | "paper" | "title" | "year" | "pdfId">;
+export type ExamPaper = { _id: string; examType: ExamType; group: TnpscPaperGroup | null; stage: ExamStage; paper: PrelimsPaper | null; label: string | null; title: string; year: number; pdfId: string; createdAt?: string };
+export type ExamPaperForm = Pick<ExamPaper, "examType" | "group" | "stage" | "paper" | "label" | "title" | "year" | "pdfId">;
 
 export const examPaperApi = createApi({
   reducerPath: "examPaperApi",
