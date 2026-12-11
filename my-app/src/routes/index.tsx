@@ -9,7 +9,7 @@ import ContentPage from '../pages/ContentPage'
 import DashboardPage from '../pages/DashboardPage'
 import ScheduleCalendarPage from '../pages/ScheduleCalendarPage'
 import ExamPapersPage from '../pages/ExamPapersPage'
-import { clearSession, getValidToken, SESSION_EVENT, tokenExpiration, TOKEN_KEY, USER_ID_KEY, USER_KEY } from '../auth/session'
+import { clearSession, getValidToken, SESSION_EVENT, USER_KEY } from '../auth/session'
 import { getCurrentUser } from '../services/authApi'
 
 function SessionRoutes() {
@@ -21,7 +21,6 @@ function SessionRoutes() {
   useEffect(() => {
     const sync = () => {
       const valid = getValidToken()
-      if (!valid && localStorage.getItem(TOKEN_KEY)) { clearSession(); return }
       setToken(valid)
     }
     window.addEventListener(SESSION_EVENT, sync)
@@ -36,10 +35,9 @@ function SessionRoutes() {
     let active = true
     setVerifiedToken(null)
     setVerificationError(false)
-    getCurrentUser(token).then((user) => {
+    getCurrentUser().then((user) => {
       if (!active || getValidToken() !== token) return
       localStorage.setItem(USER_KEY, JSON.stringify(user))
-      localStorage.setItem(USER_ID_KEY, user._id)
       setVerifiedToken(token)
     }).catch((error: Error & { status?: number }) => {
       if (!active || getValidToken() !== token) return
@@ -48,21 +46,6 @@ function SessionRoutes() {
     })
     return () => { active = false }
   }, [token, retry])
-
-  useEffect(() => {
-    if (!token) return
-    let timer: ReturnType<typeof setTimeout>
-    const check = () => {
-      const expires = tokenExpiration(token)
-      if (!expires || expires <= Date.now()) {
-        if (localStorage.getItem(TOKEN_KEY) === token) clearSession()
-        return
-      }
-      timer = setTimeout(check, Math.min(expires - Date.now(), 2147483647))
-    }
-    check()
-    return () => clearTimeout(timer)
-  }, [token])
 
   if (token && verifiedToken !== token) return <Box sx={{ minHeight: '100vh', display: 'grid', placeItems: 'center', p: 3 }}>{verificationError ? <Alert severity="error" action={<Button onClick={() => setRetry((value) => value + 1)}>Retry</Button>}>Unable to verify your session. Check your connection and try again.<Button onClick={clearSession}>Sign out</Button></Alert> : <CircularProgress aria-label="Checking session" />}</Box>
 

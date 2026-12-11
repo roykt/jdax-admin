@@ -19,7 +19,7 @@ export default function SignInPage() {
     setSaving(true)
     try {
       const result = await login(email.trim(), password)
-      saveSession(result.token, result.user)
+      saveSession(result.user)
       navigate('/dashboard', { replace: true })
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to sign in.') }
     finally { setSaving(false) }

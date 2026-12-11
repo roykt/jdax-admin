@@ -17,8 +17,7 @@ export default function AppLayout() {
 
   const handleLogout = async () => {
     setLoggingOut(true)
-    const token = getValidToken()
-    try { if (token) await logout(token) } catch (error) { console.error('Logout request failed:', error) }
+    try { if (getValidToken()) await logout() } catch (error) { console.error('Logout request failed:', error) }
     finally {
       clearSession()
       setAnchor(null)
