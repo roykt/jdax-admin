@@ -9,6 +9,8 @@ import ContentPage from '../pages/ContentPage'
 import DashboardPage from '../pages/DashboardPage'
 import ScheduleCalendarPage from '../pages/ScheduleCalendarPage'
 import ExamPapersPage from '../pages/ExamPapersPage'
+import TeamMembersPage from '../pages/TeamMembersPage'
+import CurrentAffairsAdminPage from '../pages/CurrentAffairsAdminPage'
 import { clearSession, getValidToken, SESSION_EVENT, USER_KEY } from '../auth/session'
 import { getCurrentUser } from '../services/authApi'
 
@@ -59,6 +61,8 @@ function SessionRoutes() {
       <Route path="/content" element={<ContentPage />} />
       <Route path="/calendar" element={<ScheduleCalendarPage />} />
       <Route path="/exam-papers" element={<ExamPapersPage />} />
+      <Route path="/team-members" element={<TeamMembersPage />} />
+      <Route path="/current-affairs" element={<CurrentAffairsAdminPage />} />
     </Route>
     <Route path="/" element={<Navigate to={authenticated ? '/dashboard' : '/sign-in'} replace />} />
     <Route path="*" element={<Navigate to={authenticated ? '/dashboard' : '/sign-in'} replace />} />
