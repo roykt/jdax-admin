@@ -3,7 +3,7 @@ import { axiosBaseQuery } from "../api/axiosBaseQuery";
 
 export const TEAM_MEMBER_TYPES = ["management", "council", "consultative", "core-committee", "faculty"] as const;
 export type TeamMemberType = (typeof TEAM_MEMBER_TYPES)[number];
-export type TeamMember = { _id: string; title: string; description: string; image: string; type: TeamMemberType; createdAt?: string };
+export type TeamMember = { _id: string; title: string; role?: string; description: string; image: string; type: TeamMemberType; createdAt?: string };
 
 export const teamMemberApi = createApi({
   reducerPath: "teamMemberApi", baseQuery: axiosBaseQuery(), tagTypes: ["TeamMember"],
